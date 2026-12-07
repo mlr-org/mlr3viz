@@ -2,7 +2,18 @@
 
 ## mlr3viz (development version)
 
+- fix:
+  [`autoplot.LearnerClassifRpart()`](https://mlr3viz.mlr-org.com/dev/reference/autoplot.LearnerClassifRpart.md)
+  and
+  [`autoplot.LearnerRegrRpart()`](https://mlr3viz.mlr-org.com/dev/reference/autoplot.LearnerClassifRpart.md)
+  draw the tree with ggplot2 directly instead of using ggparty, which is
+  incompatible with S7 1.0.0. The new plot type `"tree"` replaces
+  `"ggparty"`, which is kept as a deprecated alias. The packages ggparty
+  and partykit are no longer suggested.
+
 ## mlr3viz 0.11.2
+
+CRAN release: 2026-09-23
 
 - compatibility: precrec 0.24.0
 - compatibility: mlr3fselect 1.7.0
