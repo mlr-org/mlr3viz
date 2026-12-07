@@ -44,7 +44,6 @@ Suggests:
     GGally,
     ggdendro,
     ggfortify (>= 0.4.11),
-    ggparty,
     glmnet,
     knitr,
     lgr,
@@ -55,7 +54,6 @@ Suggests:
     mlr3learners,
     mlr3tuning (>= 1.0.0),
     paradox,
-    partykit,
     patchwork (>= 1.1.1),
     precrec (>= 0.24.0),
     ranger,
@@ -96,6 +94,7 @@ Collate:
     'bibentries.R'
     'helper.R'
     'plot_learner_prediction.R'
+    'plot_rpart_tree.R'
     'reexports.R'
     'zzz.R'
 Config/roxygen2/version: 8.1.0
