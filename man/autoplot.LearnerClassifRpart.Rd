@@ -54,21 +54,23 @@ The argument \code{type} controls what kind of plot is drawn.
 Possible choices are:
 \itemize{
 \item \code{"prediction"} (default): Decision boundary of the learner and the true class labels.
-\item \code{"ggparty"}: Visualizes the tree using the package \CRANpkg{ggparty}.
+\item \code{"tree"}: Visualizes the tree structure.
+Inner nodes show the split variable and edges show the split condition.
+Leaves show the number of observations and the class distribution (classification)
+or a boxplot of the target (regression).
+The deprecated value \code{"ggparty"} is an alias for \code{"tree"}.
 }
 }
 \examples{
-if (mlr3misc::require_namespaces(c("partykit", "ggparty"), quietly = TRUE)) {
 # classification
 task = tsk("iris")
 learner = lrn("classif.rpart", keep_model = TRUE)
 learner$train(task)
-autoplot(learner, type = "ggparty")
+autoplot(learner, type = "tree")
 
 # regression
 task = tsk("mtcars")
 learner = lrn("regr.rpart", keep_model = TRUE)
 learner$train(task)
-autoplot(learner, type = "ggparty")
-}
+autoplot(learner, type = "tree")
 }
