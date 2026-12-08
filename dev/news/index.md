@@ -2,6 +2,8 @@
 
 ## mlr3viz (development version)
 
+## mlr3viz 0.11.3
+
 - fix:
   [`autoplot.LearnerClassifRpart()`](https://mlr3viz.mlr-org.com/dev/reference/autoplot.LearnerClassifRpart.md)
   and
