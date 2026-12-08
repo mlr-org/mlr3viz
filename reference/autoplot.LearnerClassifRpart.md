@@ -8,8 +8,11 @@ choices are:
 - `"prediction"` (default): Decision boundary of the learner and the
   true class labels.
 
-- `"ggparty"`: Visualizes the tree using the package
-  [ggparty](https://CRAN.R-project.org/package=ggparty).
+- `"tree"`: Visualizes the tree structure. Inner nodes show the split
+  variable and edges show the split condition. Leaves show the number of
+  observations and the class distribution (classification) or a boxplot
+  of the target (regression). The deprecated value `"ggparty"` is an
+  alias for `"tree"`.
 
 ## Usage
 
@@ -83,19 +86,16 @@ autoplot(
 ## Examples
 
 ``` r
-if (mlr3misc::require_namespaces(c("partykit", "ggparty"), quietly = TRUE)) {
 # classification
 task = tsk("iris")
 learner = lrn("classif.rpart", keep_model = TRUE)
 learner$train(task)
-autoplot(learner, type = "ggparty")
+autoplot(learner, type = "tree")
+
 
 # regression
 task = tsk("mtcars")
 learner = lrn("regr.rpart", keep_model = TRUE)
 learner$train(task)
-autoplot(learner, type = "ggparty")
-}
-#> Warning: Ignoring unknown parameters: `label.size`
-#> Warning: Ignoring unknown parameters: `label.size`
+autoplot(learner, type = "tree")
 ```
