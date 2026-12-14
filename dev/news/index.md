@@ -4,6 +4,8 @@
 
 ## mlr3viz 0.11.3
 
+CRAN release: 2026-12-08
+
 - fix:
   [`autoplot.LearnerClassifRpart()`](https://mlr3viz.mlr-org.com/dev/reference/autoplot.LearnerClassifRpart.md)
   and
