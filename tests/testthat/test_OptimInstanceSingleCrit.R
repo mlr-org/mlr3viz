@@ -93,3 +93,49 @@ test_that("autoplot.OptimInstanceBatchSingleCrit", {
 
   # categorical domain is tested through test_TuningInstanceBatchSingleCrit
 })
+
+test_that("autoplot.OptimInstanceBatchSingleCrit incumbent respects optimization direction", {
+  fun_id = function(xs) {
+    c(y = xs[[1]])
+  }
+  dom = ps(x = p_dbl(0, 10))
+  ys = c(5, 2, 8, 1)
+
+  inst_max = OptimInstanceBatchSingleCrit$new(
+    objective = ObjectiveRFun$new(fun = fun_id, domain = dom, codomain = ps(y = p_dbl(tags = "maximize"))),
+    terminator = trm("evals", n_evals = length(ys))
+  )
+  inst_max$eval_batch(data.table(x = ys))
+  p_max = autoplot(inst_max, type = "incumbent")
+  expect_true(is_ggplot(p_max))
+  expect_equal(ggplot_build(p_max)$data[[1]]$y, cummax(ys))
+
+  inst_min = OptimInstanceBatchSingleCrit$new(
+    objective = ObjectiveRFun$new(fun = fun_id, domain = dom, codomain = ps(y = p_dbl(tags = "minimize"))),
+    terminator = trm("evals", n_evals = length(ys))
+  )
+  inst_min$eval_batch(data.table(x = ys))
+  p_min = autoplot(inst_min, type = "incumbent")
+  expect_true(is_ggplot(p_min))
+  expect_equal(ggplot_build(p_min)$data[[1]]$y, cummin(ys))
+
+  inst_extra_tag = OptimInstanceBatchSingleCrit$new(
+    objective = ObjectiveRFun$new(
+      fun = fun_id,
+      domain = dom,
+      codomain = ps(y = p_dbl(tags = c("minimize", "custom")))
+    ),
+    terminator = trm("evals", n_evals = length(ys))
+  )
+  inst_extra_tag$eval_batch(data.table(x = ys))
+  p_extra_tag = autoplot(inst_extra_tag, type = "incumbent")
+  expect_true(is_ggplot(p_extra_tag))
+  expect_equal(ggplot_build(p_extra_tag)$data[[1]]$y, cummin(ys))
+
+  inst_learn = OptimInstanceBatchSingleCrit$new(
+    objective = ObjectiveRFun$new(fun = fun_id, domain = dom, codomain = ps(y = p_dbl(tags = "learn"))),
+    terminator = trm("evals", n_evals = length(ys))
+  )
+  inst_learn$eval_batch(data.table(x = ys))
+  expect_error(autoplot(inst_learn, type = "incumbent"), "non-optimization target")
+})

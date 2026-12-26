@@ -134,3 +134,31 @@ test_that("autoplot.TuningInstanceBatchSingleCrit", {
   #   regexp = "Parallel coordinate plots cannot be displayed with missing data.",
   #   fixed = TRUE)
 })
+
+test_that("autoplot.TuningInstanceBatchSingleCrit incumbent maximizes when measure is maximized", {
+  skip_on_cran()
+
+  task_sonar = mlr3::tsk("sonar")
+  resampling_sonar = mlr3::rsmp("holdout")
+  invoke(resampling_sonar$instantiate, task_sonar, .seed = 24601)
+  learner_f1 = mlr3::lrn(
+    "classif.rpart",
+    predict_type = "prob",
+    cp = paradox::to_tune(1e-04, 0.1),
+    minsplit = paradox::to_tune(1L, 200L)
+  )
+  instance_max = TuningInstanceBatchSingleCrit$new(
+    task = task_sonar,
+    learner = learner_f1,
+    resampling = resampling_sonar,
+    measure = mlr3::msr("classif.fbeta", beta = 1),
+    terminator = trm("evals", n_evals = 10)
+  )
+  invoke(tnr("random_search", batch_size = 5)$optimize, instance_max, .seed = 24601)
+
+  ys = instance_max$archive$data$classif.fbeta
+  expect_false(identical(cummax(ys), cummin(ys)))
+  p = autoplot(instance_max, type = "incumbent")
+  expect_true(is_ggplot(p))
+  expect_equal(ggplot_build(p)$data[[1]]$y, cummax(ys))
+})

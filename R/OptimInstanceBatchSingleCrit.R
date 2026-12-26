@@ -394,7 +394,15 @@ autoplot.OptimInstanceBatchSingleCrit = function(
     },
 
     "incumbent" = {
-      data[, "incumbent" := cummin(.SD[[1]]), .SDcols = cols_y]
+      target_tags = object$archive$codomain$tags[[cols_y]]
+      cum_fun = if ("minimize" %in% target_tags) {
+        cummin
+      } else if ("maximize" %in% target_tags) {
+        cummax
+      } else {
+        stopf("Cannot determine incumbent for non-optimization target '%s'.", cols_y)
+      }
+      data[, "incumbent" := cum_fun(.SD[[1]]), .SDcols = cols_y]
 
       ggplot(
         data,
